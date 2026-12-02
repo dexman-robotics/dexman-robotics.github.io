@@ -117,8 +117,8 @@
 
 <script>
   const QUAL = {
-    "qual-hand": ["sample_000_egoverse","sample_000_egopro","sample_001_egopro","sample_002_egoverse","sample_003_egopro","sample_004_egopro","sample_005_egopro","sample_006_egopro","sample_007_egopro","sample_008_egopro"].map(n => `resources/qual/hand/${n}_pred.mp4`),
-    "qual-obj": ["000","003","005","008","010","013","016","020","024","028"].map(i => `resources/qual/objtrack/sample_${i}_show3d.mp4`),
+    "qual-hand": ["sample_022_egopro","sample_000_egopro","sample_001_egopro","sample_002_egoverse","sample_003_egopro","sample_025_egopro","sample_005_egopro","sample_006_egopro","sample_007_egopro","sample_008_egopro"].map(n => `resources/qual/hand/${n}_pred.mp4`),
+    "qual-obj": ["000","001","003","004","005","006","008","009","010","011","013","014","016","017","020","021","024","025","028","031"].map(i => `resources/qual/objtrack/sample_${i}_show3d.mp4`),
     "qual-hot3d": [2,3,4,5,6,7,9,13,14,15].map(i => `resources/qual/hot3d/sample_${String(i).padStart(3,"0")}_hot3d_pred.mp4`),
     "qual-fail": [2,4,9,15,19,23,29,30,38,39].map(i => `resources/qual/fail/sample_${String(i).padStart(3,"0")}_show3d_pred.mp4`),
   };
