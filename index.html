@@ -69,6 +69,9 @@
         <h3 class="title is-5">Hand-camera predictions</h3>
         <div class="demo-grid" id="qual-hand"></div>
         <br>
+        <h3 class="title is-5">Object track predictions</h3>
+        <div class="demo-grid" id="qual-obj"></div>
+        <br>
         <h3 class="title is-5">Object-mesh predictions (HOT3D)</h3>
         <div class="demo-grid" id="qual-hot3d"></div>
         <br>
@@ -114,7 +117,8 @@
 
 <script>
   const QUAL = {
-    "qual-hand": ["sample_000_egoverse","sample_002_egodex","sample_002_hoi4d","sample_004_egopro","sample_012_egoverse","sample_012_h2o","sample_016_hoi4d","sample_018_show3d","sample_048_egodex","sample_048_show3d"].map(n => `resources/qual/hand/${n}_pred.mp4`),
+    "qual-hand": ["sample_000_egoverse","sample_000_egopro","sample_001_egopro","sample_002_egoverse","sample_003_egopro","sample_004_egopro","sample_005_egopro","sample_006_egopro","sample_007_egopro","sample_008_egopro"].map(n => `resources/qual/hand/${n}_pred.mp4`),
+    "qual-obj": ["000","003","005","008","010","013","016","020","024","028"].map(i => `resources/qual/objtrack/sample_${i}_show3d.mp4`),
     "qual-hot3d": [2,3,4,5,6,7,9,13,14,15].map(i => `resources/qual/hot3d/sample_${String(i).padStart(3,"0")}_hot3d_pred.mp4`),
     "qual-fail": [2,4,9,15,19,23,29,30,38,39].map(i => `resources/qual/fail/sample_${String(i).padStart(3,"0")}_show3d_pred.mp4`),
   };
