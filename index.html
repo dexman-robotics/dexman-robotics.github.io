@@ -94,6 +94,10 @@
         <div class="demo-grid" id="sim-fail-grid"></div>
         <br><br>
 
+        <h2 class="title is-4" style="font-weight: 700;">Evaluation in LIBERO</h2>
+        <div class="demo-grid" id="libero-grid"></div>
+        <br><br>
+
         <h2 class="title is-4" style="font-weight: 700;">BibTeX</h2>
         <div class="content has-text-left">
 <pre><code>@article{hsieh2026vli,
@@ -158,6 +162,21 @@
     d.innerHTML = `<video src="resources/sim_grasp_hold_fail/${name}.mp4" poster="resources/sim_grasp_hold_fail/${name}.jpg"
       muted loop playsinline preload="none"></video><div class="cap">${label}</div>`;
     simFailGrid.appendChild(d); io.observe(d.querySelector("video"));
+  }
+
+  // LIBERO evaluation: resources/videos_full_scene/<name>.mp4
+  const LIBERO = ["alphabet_soup_demo0_grasp0_SUCCESS", "bbq_sauce_demo0_grasp0_SUCCESS", "chocolate_pudding_demo0_grasp0_SUCCESS",
+    "cream_cheese_demo0_grasp1_SUCCESS", "milk_demo0_grasp0_SUCCESS", "orange_juice_demo0_grasp0_SUCCESS",
+    "salad_dressing_demo0_grasp0_SUCCESS", "tomato_sauce_demo0_grasp0_SUCCESS",
+    "butter_demo0_grasp0_FAIL_object_rotation", "ketchup_demo0_grasp1_FAIL_object_position_object_rotation"];
+  const liberoGrid = document.getElementById("libero-grid");
+  for (const name of LIBERO) {
+    const d = document.createElement("div"); d.className = "demo-cell";
+    const obj = name.split("_demo")[0].replace(/_/g, " ");
+    const ok = name.includes("_SUCCESS");
+    const label = `${obj} — <span style="color:${ok ? "#2e9e4f" : "#d33"};font-weight:600;">${ok ? "success" : "fail"}</span>`;
+    d.innerHTML = `<video src="resources/videos_full_scene/${name}.mp4" muted loop playsinline preload="none"></video><div class="cap">${label}</div>`;
+    liberoGrid.appendChild(d); io.observe(d.querySelector("video"));
   }
 </script>
 </body>
